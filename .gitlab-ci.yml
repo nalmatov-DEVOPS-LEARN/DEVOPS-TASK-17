@@ -8,12 +8,14 @@ variables:
   FIREBASE_TOKEN: $FIREBASE_TOKEN
 
 before_script:
-  - flutter doctor
-  - flutter pub get
+  - cd flutter_app/
 
-build_apk:
+build:
   stage: build
   script:
+    - flutter doctor
+    - flutter clean
+    - flutter pub get
     - flutter build apk --release
   artifacts:
     paths:
