@@ -13,8 +13,7 @@ before_script:
 build:
   stage: build
   script:
-    - flutter channel stable
-    - flutter upgrade
+    - flutter upgrade --force
     - flutter doctor
     - flutter clean
     - flutter pub get
