@@ -13,6 +13,7 @@ before_script:
 build:
   stage: build
   script:
+    - flutter upgrade
     - flutter doctor
     - flutter clean
     - flutter pub get
