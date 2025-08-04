@@ -1,0 +1,51 @@
+**/node_modules/
+
+# Flutter/Dart
+**/.dart_tool/
+**/.packages
+**/.pub-cache/
+**/build/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.metadata
+
+# IntelliJ / Android Studio
+*.iml
+.idea/
+*.ipr
+*.iws
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Linux
+*.swp
+
+# Windows
+Thumbs.db
+
+# iOS
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Pods/
+**/ios/Runner.xcworkspace/
+**/ios/DerivedData/
+**/ios/.symlinks/
+**/ios/.flutter-plugins
+flutter_app/ios/.flutter-plugins-dependencies
+
+# Android
+**/android/.gradle/
+**/android/captures/
+**/android/.idea/
+**/android/local.properties
+**/android/*.iml
+
+# Web
+**/web/.dart_tool/
+
+# Others
+**/pubspec.lock
