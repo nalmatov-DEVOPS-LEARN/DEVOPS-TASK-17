@@ -1,4 +1,4 @@
-image: cirrusci/flutter:1.22.5
+image: flutter/flutter:stable
 
 stages:
   - build
