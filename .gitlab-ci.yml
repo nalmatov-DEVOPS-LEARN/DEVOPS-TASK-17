@@ -1,4 +1,4 @@
-image: cirruslabs/flutter:stable
+image: cirrusci/flutter:stable
 
 stages:
   - build
@@ -13,7 +13,7 @@ before_script:
 build:
   stage: build
   script:
-    - flutter channel stable
+    # - flutter channel stable
     - flutter upgrade
     - flutter doctor
     - flutter clean
