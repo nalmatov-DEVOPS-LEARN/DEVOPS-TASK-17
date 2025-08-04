@@ -1,20 +1,20 @@
-image: flutter/flutter:stable
+image: cirrusci/flutter:stable
 
 stages:
   - build
   - deploy
 
-services:
-  - docker:dind
+variables:
+  FIREBASE_TOKEN: $FIREBASE_TOKEN
 
-build:
+before_script:
+  - flutter doctor
+  - flutter pub get
+
+build_apk:
   stage: build
-  before_script:
-    - cd ./flutter_app
   script:
-    - flutter clean
-    - flutter pub get
     - flutter build apk --release
   artifacts:
     paths:
-      - flutter_app/build/app/outputs/flutter-apk/*.apk
+      - flutter_app/build/app/outputs/flutter-apk/app-release.apk
