@@ -1,4 +1,4 @@
-image: cirrusci/flutter:stable
+image: cirrusci/flutter:3.22.2
 
 stages:
   - build
@@ -13,7 +13,6 @@ before_script:
 build:
   stage: build
   script:
-    - flutter upgrade --force
     - flutter doctor
     - flutter clean
     - flutter pub get
