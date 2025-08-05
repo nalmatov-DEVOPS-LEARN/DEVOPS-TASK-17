@@ -7,7 +7,6 @@ stages:
 
 before_script:
   - chmod +x devops/**/*.sh
-  - cd flutter_app
 
 build_apk:
   stage: build
@@ -28,7 +27,6 @@ test:
 upload_to_firebase:
   stage: upload
   script:
-    - ls
     - devops/cd/upload.sh
   only:
     - main
