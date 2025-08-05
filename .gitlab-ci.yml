@@ -6,17 +6,20 @@ stages:
   - upload
 
 before_script:
-  - chmod +x ./devops/**/*.sh
+  - cd flutter_app/
 
 build_apk:
   stage: build
+  before_script:
+    - flutter clean
+    - flutter pub get
   script:
-    - devops/ci/build.sh
+    - flutter build apk --release
 
 test:
   stage: test
   script:
-    - devops/ci/test.sh
+    - flutter test
   only:
     - merge_requests
 # upload_to_firebase:
