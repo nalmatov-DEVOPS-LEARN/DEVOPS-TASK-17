@@ -21,4 +21,5 @@
   ![Screenshot image](/images/upload.png "Upload logs screen")
 
 - Invite from gmail:
+
   ![Screenshot image](/images/invite.png "Gmail invite message screen")
