@@ -7,11 +7,11 @@ stages:
 
 before_script:
   - cd flutter_app/
-  - ls
 
 build_apk:
   stage: build
   before_script:
+    - ls
     - echo "Installing app dependencies..."
     - flutter clean
     - flutter pub get
