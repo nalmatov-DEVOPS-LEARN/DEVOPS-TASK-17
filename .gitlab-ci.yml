@@ -12,6 +12,10 @@ build_apk:
   stage: build
   script:
     - devops/ci/build.sh
+  artifacts:
+    paths:
+      - flutter_app/build/app/outputs/flutter-apk/app-release.apk
+    expire_in: 1 week
 
 test:
   stage: test
