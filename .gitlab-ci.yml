@@ -14,7 +14,7 @@ build_apk:
     - devops/ci/build.sh
   artifacts:
     paths:
-      - flutter_app/build/app/outputs/flutter-apk/app-release.apk
+      - build/app/outputs/flutter-apk/app-release.apk
     expire_in: 1 week
 
 test:
@@ -27,6 +27,7 @@ test:
 upload_to_firebase:
   stage: upload
   script:
+    - ls
     - devops/cd/upload.sh
   only:
     - main
