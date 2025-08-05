@@ -6,16 +6,14 @@ stages:
   - upload
 
 before_script:
-  - cd flutter_app/
+  - chmod +x devops/**/*.sh
 
 build_apk:
   stage: build
-  before_script:
-    - ls
+  script:
     - echo "Installing app dependencies..."
     - flutter clean
     - flutter pub get
-  script:
     - echo "Building APK file..."
     - flutter build apk --release
 
@@ -26,14 +24,15 @@ test:
     - flutter test
   only:
     - merge_requests
-# upload_to_firebase:
-#   stage: upload
-#   before_script:
-#     - echo "Installing Firebase tools..."
-#     - curl -sL https://firebase.tools | bash
-#     - ./firebase appdistribution:distribute build/app/outputs/flutter-apk/app-release.apk \
-#       --app "$FIREBASE_APP_ID" \
-#       --groups "$FIREBASE_APP_GROUP" \
-#       --token "$FIREBASE_TOKEN"
-#   only:
-#     - main
+
+upload_to_firebase:
+  stage: upload
+  script:
+    - echo "Installing Firebase tools..."
+    - curl -sL https://firebase.tools | bash
+    - ./firebase appdistribution:distribute build/app/outputs/flutter-apk/app-release.apk \
+      --app "$FIREBASE_APP_ID" \
+      --groups "$FIREBASE_APP_GROUP" \
+      --token "$FIREBASE_TOKEN"
+  only:
+    - main
