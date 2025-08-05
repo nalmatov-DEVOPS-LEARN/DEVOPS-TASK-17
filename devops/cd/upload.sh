@@ -1,6 +1,4 @@
 #!/bin/sh
-cd flutter_app
-
 echo "Installing Firebase tools..."
 curl -sL https://firebase.tools | bash
 firebase appdistribution:distribute build/app/outputs/flutter-apk/app-release.apk \

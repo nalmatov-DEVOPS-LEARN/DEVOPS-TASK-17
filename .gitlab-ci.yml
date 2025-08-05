@@ -7,6 +7,7 @@ stages:
 
 before_script:
   - chmod +x devops/**/*.sh
+  - cd flutter_app
 
 build_apk:
   stage: build
@@ -14,7 +15,7 @@ build_apk:
     - devops/ci/build.sh
   artifacts:
     paths:
-      - build/app/outputs/flutter-apk/app-release.apk
+      - flutter_app/build/app/outputs/flutter-apk/app-release.apk
     expire_in: 1 week
 
 test:
