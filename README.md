@@ -2,21 +2,20 @@
 
 ## For running
 
-1. Running backend
+### What need
 
-```console
-cd ./backend/
-npm install
-sudo node app.js
-```
+`Push commit to main branch`
 
-2. Running flutter app
+### Results
 
-```console
-cd flutter_app
-flutter run
-```
+- Result:
 
-Results:
+  ![Screenshot image](/images/results.png "Results screen")
 
-![Screenshot image](/images/results.png "Results screen")
+- Build and test logs:
+
+  ![Screenshot image](/images/build.png "Build and test logs screen")
+
+- Upload logs:
+
+  ![Screenshot image](/images/upload.png "Upload logs screen")
