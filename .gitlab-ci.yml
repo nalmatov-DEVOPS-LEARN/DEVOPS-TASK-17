@@ -2,7 +2,8 @@ image: instrumentisto/flutter:3.32
 
 stages:
   - build
-  - deploy
+  - test
+  - upload
 
 variables:
   FIREBASE_TOKEN: $FIREBASE_TOKEN
@@ -10,13 +11,32 @@ variables:
 before_script:
   - cd flutter_app/
 
-build:
+build_apk:
   stage: build
-  script:
-    - flutter --version
+  before_script:
+    - echo "Installing app dependencies..."
     - flutter clean
     - flutter pub get
+  script:
+    - echo "Building APK file..."
     - flutter build apk --release
-  artifacts:
-    paths:
-      - flutter_app/build/app/outputs/flutter-apk/app-release.apk
+
+test:
+  stage: test
+  script:
+    - echo "Checking app..."
+    - flutter test
+  only:
+    - merge_requests
+
+upload_to_firebase:
+  stage: upload
+  before_script:
+    - echo "Installing Firebase tools..."
+    - curl -sL https://firebase.tools | bash
+    - ./firebase appdistribution:distribute build/app/outputs/flutter-apk/app-release.apk \
+      --app "$FIREBASE_APP_ID" \
+      --groups "$FIREBASE_APP_GROUP" \
+      --token "$FIREBASE_TOKEN"
+  only:
+    - main
