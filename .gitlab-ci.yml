@@ -11,17 +11,12 @@ before_script:
 build_apk:
   stage: build
   script:
-    - echo "Installing app dependencies..."
-    - flutter clean
-    - flutter pub get
-    - echo "Building APK file..."
-    - flutter build apk --release
+    - devops/ci/build.sh
 
 test:
   stage: test
   script:
-    - echo "Checking app..."
-    - flutter test
+    - devops/ci/test.sh
   only:
     - merge_requests
 
